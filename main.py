@@ -1,14 +1,11 @@
-import requests
 import pandas as pd
 import requests
 import matplotlib.pyplot as plt
 import seaborn as sns 
 
-# Standardizes currency to USD values so that we can better compare results
 def format_currency(dataset):
   url = "https://api.exchangerate-api.com/v4/latest/USD"
 
-  # Requests data from API
   response = requests.get(url)
   data = response.json()
 
@@ -21,9 +18,8 @@ def format_currency(dataset):
     dataset.at[index, "Value"] = convert_currency(row)
   return dataset
 
-# ADD CODE: Pandas dataframes
-wage = pd.read_csv("wage.csv", delimiter=",")
-happiness = pd.read_csv("happiness.csv", delimiter=",")
+wage = pd.read_csv("wage.csv", delimiter = ",")
+happiness = pd.read_csv("happiness.csv", delimiter= ",")
 
 
 wage_usd = format_currency(wage)
